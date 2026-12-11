@@ -2,225 +2,394 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>힘내라 안전관리자 — 전자서명·사진대지, 폰 하나로</title>
-<meta name="description" content="현장에서 일하는 안전관리자가 직접 만든 앱 '힘내라 안전관리자'와 현장 업무용 자동화 엑셀 자료실.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>힘내라 안전관리자 — 현장 서류, 폰과 PC로</title>
+<meta name="description" content="현장 안전관리자가 직접 만든 앱과 PC 프로그램. 참석명단 서명 · 사진대지 · 세대 점검 서명 · 선임·교육 관리를 폰과 PC에서 주고받으며 끝내요. 업무 자동화 엑셀 자료실.">
 <meta property="og:title" content="힘내라 안전관리자">
-<meta property="og:description" content="현장 안전관리자가 직접 만든 앱과 자동화 엑셀">
-<meta property="og:image" content="icon.png">
+<meta property="og:description" content="현장 안전관리자가 직접 만든 앱 · PC 프로그램 · 자동화 엑셀">
+<meta property="og:image" content="https://himnaeja.kr/icon.png">
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--ink:#000;--sub:#6b6b6b;--bg:#fff;--card:#f2f2f2;--line:#e3e3e3;--red:#e30613}
+:root{
+  --ink:#0d0d0d; --sub:#5f6368; --faint:#9aa0a6; --bg:#ffffff; --soft:#f5f5f4; --line:#e7e5e4;
+  --red:#e30613; --red-soft:#fdecec; --dark:#111111;
+  --r:14px; --wrap:1120px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;font-feature-settings:"ss06"}
 a{color:inherit}
-button{font:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 
-/* 위 막대 + 탭 */
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .row{display:flex;align-items:center;gap:10px;height:56px}
-.top img{width:28px;height:28px;border-radius:6px}
-.top b{font-size:15px;font-weight:800;letter-spacing:-.3px}
-.tabs{margin-left:auto;display:flex;gap:18px}
-.tabs a{text-decoration:none;font-size:14px;color:var(--sub);padding:4px 0;border-bottom:2px solid transparent}
-.tabs a.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
+/* ── 위 막대 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .row{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px;border:1px solid var(--line)}
+.brand b{font-size:16px;font-weight:800;letter-spacing:-.4px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:4px}
+.menu a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--sub);padding:8px 12px;border-radius:8px}
+.menu a:hover{color:var(--ink);background:var(--soft)}
+.menu a.on{color:var(--ink)}
+.menu .give{color:var(--red)}
+.brand b,.menu a{white-space:nowrap}
+@media(max-width:720px){.menu a.hide{display:none}.menu a{padding:8px 7px;font-size:14px}}
+@media(max-width:480px){.brand b{display:none}}
 
-/* 첫 화면: 핵심 메시지 + 버튼 하나 */
-.first{min-height:calc(100vh - 57px);min-height:calc(100svh - 57px);display:flex;flex-direction:column;justify-content:center;padding:36px 0 40px}
-.msg{margin:0;font-weight:900;letter-spacing:-.045em;line-height:1.18;font-size:clamp(46px,13vw,104px)}
-.msg span{display:block;border-top:2px solid var(--ink);padding:14px 0 16px}
-.go{display:block;text-align:center;background:var(--red);color:#fff;font-size:17px;font-weight:800;padding:18px;margin-top:34px;text-decoration:none;max-width:520px}
-.go small{font-weight:600;opacity:.85;margin-left:6px}
+/* ── 첫 화면 */
+.hero{padding:72px 0 56px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--red);margin:0 0 18px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+h1{margin:0;font-size:clamp(40px,6.2vw,72px);line-height:1.08;letter-spacing:-.045em;font-weight:900}
+h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{margin:22px 0 0;font-size:clamp(16px,1.6vw,19px);color:var(--sub);max-width:520px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:12px;font-weight:800;font-size:15.5px;text-decoration:none;border:0}
+.btn.red{background:var(--red);color:#fff}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn small{font-weight:600;opacity:.8}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:13.5px;color:var(--sub)}
+.facts span::before{content:"✓";color:var(--red);font-weight:900;margin-right:6px}
 
-/* 그 아래 내용: 작고 차분하게 */
-.low{border-top:1px solid var(--line);padding:30px 0}
-.eb{font-size:15px;color:var(--sub);margin:0}
-.eb b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
-.page{display:none}
-.page.on{display:block}
-h2{font-size:18px;font-weight:800;margin:0 0 10px;letter-spacing:-.3px;display:flex;align-items:baseline;gap:8px}
-h2 small{font-size:13px;color:var(--sub);font-weight:500}
-.feats{font-size:14px;color:var(--sub);margin:0 0 14px}
-.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.shots img{height:300px;border:1px solid var(--line);flex:0 0 auto}
-.more{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink)}
-.soon{display:flex;gap:10px;margin-top:18px}
-.soon div{flex:1;border:1px solid var(--line);padding:12px;font-size:13px;color:var(--sub)}
+.stage{position:relative;min-height:440px}
+.win{position:absolute;right:-60px;top:10px;width:640px;border-radius:12px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.win .bar{height:28px;background:var(--soft);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:#d6d3d1;display:inline-block}
+.phone{position:absolute;left:-14px;top:120px;width:190px;border-radius:30px;border:8px solid var(--dark);background:var(--dark);overflow:hidden}
+.phone img{border-radius:22px}
+@media(max-width:900px){
+  .hero{padding:44px 0 36px}
+  .hero .grid{grid-template-columns:1fr;gap:28px}
+  .stage{min-height:0;height:min(80vw,420px)}
+  .win{right:-30%;width:110%;top:0}
+  .phone{width:38%;top:14%;left:2%}
+}
 
-/* 자동화 엑셀 (사진 카드) */
-.custom{font-size:14px;color:var(--sub);margin:0 0 16px}
+/* ── 공통 구역 */
+section.blk{padding:88px 0;border-top:1px solid var(--line)}
+section.blk.soft{background:var(--soft);border-top:0}
+.k{font-size:13.5px;font-weight:800;color:var(--red);letter-spacing:.02em;margin:0 0 10px}
+h2{margin:0;font-size:clamp(28px,3.6vw,42px);line-height:1.18;letter-spacing:-.035em;font-weight:900}
+.blk p.desc{margin:14px 0 0;color:var(--sub);font-size:17px;max-width:640px}
+.head{margin-bottom:40px}
+
+/* 폰 기능 카드 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:var(--soft);height:300px;overflow:hidden;display:flex;justify-content:center;padding:22px 22px 0}
+.card .pic img{width:62%;border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0;object-fit:cover;object-position:top}
+.card .tx{padding:18px 20px 22px}
+.card b{font-size:18px;letter-spacing:-.3px}
+.card p{margin:6px 0 0;color:var(--sub);font-size:14.5px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.card .pic{height:260px}}
+
+/* PC 화면 전환 */
+.pcbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pctabs{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto}
+.pctabs button{border:0;background:transparent;padding:9px 14px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--sub);white-space:nowrap}
+.pctabs button.on{background:var(--dark);color:#fff}
+.pcshot{background:var(--soft)}
+.pcshot img{width:100%}
+.pcnote{padding:16px 20px;font-size:14.5px;color:var(--sub);border-top:1px solid var(--line)}
+.pcfeat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.pcfeat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.pcfeat b{display:block;font-size:15.5px}
+.pcfeat span{font-size:13.5px;color:var(--sub)}
+@media(max-width:900px){.pcfeat{grid-template-columns:repeat(2,1fr)}}
+
+/* 주고받기 */
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin-top:8px}
+.flow .side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.flow .side b{font-size:19px}
+.flow .side ul{margin:10px 0 0;padding-left:18px;color:var(--sub);font-size:14.5px}
+.flow .mid{text-align:center;font-weight:800;color:var(--red);font-size:14px}
+.flow .mid svg{display:block;margin:0 auto 6px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .mid svg{transform:rotate(90deg)}}
+
+/* 엑셀 */
+.custom{margin:0 0 22px;font-size:15px;color:var(--sub)}
 .custom b{color:var(--ink)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:3px}
-.pcard{background:var(--card);text-decoration:none;display:flex;flex-direction:column}
-.pcard .th{aspect-ratio:16/10;background:#e9e9e9;overflow:hidden}
-.pcard .th img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
-.pcard .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.pcard b{font-size:16px;letter-spacing:-.3px;line-height:1.35}
-.pcard p{margin:0;color:var(--sub);font-size:13px;line-height:1.5}
-.pcard .ft{margin-top:auto;padding-top:6px;font-size:12px;color:var(--sub)}
-.cat{font-size:12px;font-weight:700;color:var(--sub)}
-.badge{display:none}
-
-/* 글 보기 */
-.post{padding-top:6px}
-.post .back{display:inline-block;margin-bottom:12px;font-weight:700;text-decoration:none;font-size:14px;border-bottom:1px solid var(--ink)}
-.post h3{margin:6px 0 2px;font-size:26px;letter-spacing:-.6px;line-height:1.3;font-weight:900}
-.post .info{color:var(--sub);font-size:13px;margin-bottom:14px}
-.post .shot{border:1px solid var(--line);margin:6px 0 4px}
-.post .shot img{width:100%;display:block}
-.post .cap{font-size:12px;color:var(--sub);margin-bottom:14px}
-.post .lead{font-size:16px;margin:0 0 6px}
-.post h4{margin:22px 0 8px;font-size:16px;font-weight:800}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;display:flex;flex-direction:column;overflow:hidden}
+.pcard .th{aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.pcard .th img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.pcard .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pcard b{font-size:16.5px;letter-spacing:-.3px;line-height:1.35}
+.pcard p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.55}
+.pcard .ft{margin-top:auto;padding-top:8px;font-size:12.5px;color:var(--faint)}
+.cat{font-size:12px;font-weight:800;color:var(--red)}
+.post{max-width:820px}
+.post .back{display:inline-block;margin-bottom:16px;font-weight:700;text-decoration:none;font-size:14.5px;color:var(--sub)}
+.post h3{margin:6px 0 4px;font-size:32px;letter-spacing:-.04em;line-height:1.25;font-weight:900}
+.post .info{color:var(--sub);font-size:14px;margin-bottom:18px}
+.post .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+.post .cap{font-size:12.5px;color:var(--faint);margin-bottom:18px}
+.post .lead2{font-size:17px;margin:0 0 6px}
+.post h4{margin:26px 0 8px;font-size:17px;font-weight:800}
 .feat{list-style:none;margin:0;padding:0}
-.feat li{padding:8px 0;border-bottom:1px solid var(--line)}
-.who{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--sub)}
-.post .custom{margin:20px 0 0;padding:14px 0;border-top:2px solid var(--ink)}
-.post .custom span{display:none}
-.buy{margin-top:16px;background:var(--card);padding:18px}
-.buy b{font-size:17px}.buy p{margin:6px 0 10px;color:var(--sub);font-size:14px}
-.buy .addr{font-size:17px;font-weight:800;word-break:break-all;margin-bottom:10px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;font-weight:800;text-decoration:none;font-size:14px;border:0;cursor:pointer;background:var(--ink);color:#fff}
-.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.feat li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who span{background:var(--soft);border-radius:20px;padding:5px 12px;font-size:13.5px}
+.buy{margin-top:26px;background:var(--soft);border-radius:var(--r);padding:22px}
+.buy b{font-size:18px}.buy p{margin:6px 0 12px;color:var(--sub);font-size:14.5px}
+
+/* 후원 */
+.give-box{background:var(--dark);color:#fff;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.give-box h2{color:#fff}
+.give-box p{color:#c9c9c9;margin:14px 0 0;font-size:16px}
+.give-box .list{margin:16px 0 0;padding:0;list-style:none;color:#bdbdbd;font-size:14px}
+.give-box .list li{padding:3px 0}
+.give-box .acts{display:flex;flex-direction:column;gap:10px}
+.give-box .btn.red{justify-content:center;padding:18px}
+.give-box .btn.ghost{justify-content:center;background:transparent;color:#fff;border:1.5px solid #fff;padding:16px}
+.give-box .hint{font-size:13px;color:#9e9e9e;text-align:center}
+@media(max-width:820px){.give-box{grid-template-columns:1fr;padding:32px 24px}}
+
+/* 자주 묻는 질문 */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:700;font-size:16.5px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--faint);font-weight:400;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 16px;color:var(--sub);font-size:15px}
 
 /* 문의 */
-.ask{border-top:1px solid var(--line);margin-top:30px;padding:26px 0}
-.ask p{margin:0 0 6px;color:var(--sub);font-size:14px}
-.ask .addr{font-size:17px;font-weight:800;word-break:break-all;margin-bottom:12px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
-.toast.on{opacity:1}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;justify-content:space-between}
+.ask .addr{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.02em;word-break:break-all}
+.ask p{margin:6px 0 0;color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
 
-footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:22px 0 34px}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13.5px;padding:28px 0 calc(36px + env(safe-area-inset-bottom))}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 footer a{text-decoration:none}
 footer .sp{margin-left:auto}
-@media(min-width:760px){.shots img{height:380px}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+#excel-post{display:none}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap row">
-  <img src="icon.png" alt=""><b>힘내라 안전관리자</b>
-  <nav class="tabs"><a href="#app" data-tab="app">앱</a><a href="#excel" data-tab="excel">자동화 엑셀</a></nav>
-</div></div>
 
-<!-- ====== 앱 탭 ====== -->
-<main class="page" id="p-app"><div class="wrap">
-  <section class="first">
-    <h1 class="msg"><span>전자서명·</span><span>사진대지,</span><span>폰 하나로.</span></h1>
-    <a class="go" href="app.html#download">Google Play<small>출시 예정</small></a>
-  </section>
+<header class="nav"><div class="wrap row">
+  <a class="brand" href="#top"><img src="icon.png" alt=""><b>힘내라 안전관리자</b></a>
+  <nav class="menu">
+    <a href="#app" class="hide">앱</a>
+    <a href="#pc">PC 프로그램</a>
+    <a href="#excel">자동화 엑셀</a>
+    <a href="#give" class="give">후원</a>
+  </nav>
+</div></header>
 
-  <section class="low">
-    <p class="eb"><b>점검 동의서·교육 명단 전자서명, 현장 사진·메모와 사진대지, 선임·교육·업무 관리까지 폰 하나로.</b>
-    현장에서 일하는 사람이 직접 만든 안전관리 도구예요. 매일 현장에서 쓰려고 만든 앱과 업무 자동화 엑셀을 소개해요.</p>
-  </section>
+<main id="top">
+<!-- ── 첫 화면 -->
+<section class="hero"><div class="wrap grid">
+  <div>
+    <p class="eyebrow"><i></i>현장 안전관리자가 직접 만들었어요</p>
+    <h1>현장 서류,<br>폰과 PC로<br><em>끝.</em></h1>
+    <p class="lead">참석명단 서명, 사진대지, 세대 점검 서명, 선임·교육 관리까지. 현장에서는 폰으로 받고, 사무실에서는 PC로 고치고 인쇄해요.</p>
+    <div class="ctas">
+      <a class="btn red" href="#download">Google Play <small>출시 예정</small></a>
+      <a class="btn line" href="#pc">PC 프로그램 보기</a>
+    </div>
+    <div class="facts"><span>회원가입 없음</span><span>자료는 내 폰·내 PC에만</span><span>앱 무료</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/pc_home.jpg" alt=""></div>
+    <div class="phone"><img src="img/att.jpg" alt=""></div>
+  </div>
+</div></section>
 
-  <section class="low">
-    <h2>힘내라 안전관리자 <small>Android</small></h2>
-    <p class="feats">참석명단 서명 · 사진대지 · 내 양식에 서명 · 달력·당직 · 업체 연락처 · PC 프로그램과 자료 주고받기 · 서명 현황판 · 선임·교육 · 주간·야간(다크) 화면<br>출시 예정: PC버전(1.0) · 전기 계산기 · 접지·절연저항 기록 · 계전기 시험 · 열화상 온도 메모 · 하자 관리 · 비상 연락망 · 도면·단선결선도(1.1)</p>
-    <div class="shots">
-<img src="img/att.jpg" alt="참석명단 서명" loading="lazy">
-<img src="img/sheet.jpg" alt="사진대지" loading="lazy">
-<img src="img/form.jpg" alt="서명 양식" loading="lazy">
-<img src="img/cal.jpg" alt="달력" loading="lazy">
-<img src="img/vendor.jpg" alt="업체 연락처" loading="lazy">
-<img src="img/home.jpg" alt="첫 화면" loading="lazy">
-</div>
-    <a class="more" href="app.html">자세히 보기</a>
-    <div class="soon"><div>다음 앱 · 출시 예정</div><div>다음 앱 · 출시 예정</div></div>
-  </section>
-</div></main>
+<!-- ── 앱 -->
+<section class="blk soft" id="app"><div class="wrap">
+  <div class="head">
+    <p class="k">휴대폰 앱 · Android</p>
+    <h2>현장에서는 폰 하나로</h2>
+    <p class="desc">종이 들고 다니며 서명 받고, 사진 찍어 사무실에서 다시 붙이던 일을 폰에서 바로 끝내요.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="pic"><img src="img/att.jpg" alt="참석명단 서명 화면" loading="lazy"></div><div class="tx"><b>교육·훈련 참석명단 서명</b><p>이름을 누르면 바로 서명. 불참 사유, 서명 뒤 순서 바꾸기, 결재란 있는 A4 명단까지.</p></div></div>
+    <div class="card"><div class="pic"><img src="img/sheet.jpg" alt="사진대지 만들기 화면" loading="lazy"></div><div class="tx"><b>사진대지 A4 자동 배치</b><p>조치 전·후, 전·중·후, 2~8장. 촬영 시간까지 알아서 놓아 줘요.</p></div></div>
+    <div class="card"><div class="pic"><img src="img/sign.jpg" alt="세대 점검 서명 화면" loading="lazy"></div><div class="tx"><b>세대 점검 서명 · 현황판</b><p>소방·전기 점검표에 서명, 대리인 서명, 서명한 곳·남은 곳을 층·호수로 한눈에.</p></div></div>
+    <div class="card"><div class="pic"><img src="img/note.jpg" alt="현장 사진·메모 화면" loading="lazy"></div><div class="tx"><b>현장 사진 · 보드판</b><p>사진에 노트판·스티커를 붙여 현장 기록을 남겨요.</p></div></div>
+    <div class="card"><div class="pic"><img src="img/cal.jpg" alt="달력·업무 화면" loading="lazy"></div><div class="tx"><b>점검·당직·업무 달력</b><p>정기 점검, 당직, 교육 기한을 한 달력에서. 기간을 골라 보고서로 내보내요.</p></div></div>
+    <div class="card"><div class="pic"><img src="img/vendor.jpg" alt="업체 연락처 화면" loading="lazy"></div><div class="tx"><b>업체 연락처 · 인원 현황</b><p>업체를 폴더로 정리하고 골라서 보내기. 선임·자격증·교육 기한도 함께.</p></div></div>
+  </div>
+</div></section>
 
-<!-- ====== 자동화 엑셀 탭 ====== -->
-<main class="page" id="p-excel"><div class="wrap" style="padding-top:28px">
+<!-- ── PC -->
+<section class="blk" id="pc"><div class="wrap">
+  <div class="head">
+    <p class="k">PC 프로그램 · Windows · 2.0</p>
+    <h2>사무실에서는 PC로 크게</h2>
+    <p class="desc">위 탭 7개(오늘 · 서류 · 세대 점검 · 사람·업체 · 설정 · 사용 방법 · 더보기)로 정리했어요. 폰에서 받은 서명·명단·사진대지를 PC에서 고치고 인쇄해요.</p>
+  </div>
+  <div class="pcbox">
+    <div class="pctabs" role="tablist">
+      <button class="on" data-img="pc_home.jpg" data-note="오늘 — 선임 자리 · 곧 만료 · 인원 · 이번 주 일정, 오늘 챙길 일과 달력을 첫 화면에서.">오늘</button>
+      <button data-img="pc_sign.jpg" data-note="세대 점검 › 서명 현황 — 층 × 호수로 서명함 · 부재 · 거부 · 재방문을 한눈에. 인쇄 · PDF · 엑셀(CSV).">세대 점검</button>
+      <button data-img="pc_people.jpg" data-note="사람·업체 › 사람 — 소속 회사 → 부서/팀, 직급, 지금 선임된 곳. 퇴사자는 숨겨 둬요.">사람·업체</button>
+      <button data-img="pc_guide.jpg" data-note="사용 방법 — 하고 싶은 일을 고르면 번호 단계로 알려 줘요.">사용 방법</button>
+    </div>
+    <div class="pcshot"><img id="pcimg" src="img/pc_home.jpg" alt="PC 프로그램 화면"></div>
+    <div class="pcnote" id="pcnote">오늘 — 선임 자리 · 곧 만료 · 인원 · 이번 주 일정, 오늘 챙길 일과 달력을 첫 화면에서.</div>
+  </div>
+  <div class="pcfeat">
+    <div><b>점검 양식 만들기</b><span>PDF·그림에 칸을 놓아 앱으로 보내요</span></div>
+    <div><b>인쇄 · PDF · 엑셀</b><span>교육현황표 · 연차대장 · 서명현황</span></div>
+    <div><b>폴더 정리</b><span>참석명단 · 사진대지 · 양식, 앱과 같이</span></div>
+    <div><b>체험판 → 정식판</b><span>설치하자마자 체험, 라이선스로 계속</span></div>
+  </div>
+  <p style="margin:18px 0 0;color:var(--sub);font-size:14.5px">※ 화면의 이름·현장은 모두 예시(가짜) 자료예요. PC 프로그램 체험판 · 정식판 문의: asdv7609@gmail.com</p>
+</div></section>
+
+<!-- ── 주고받기 -->
+<section class="blk soft" id="sync"><div class="wrap">
+  <div class="head">
+    <p class="k">앱 ↔ PC</p>
+    <h2>파일 하나로 주고받기</h2>
+    <p class="desc">서버도, 회원가입도 없이 카톡 · 메일 · USB로 파일 하나만 보내면 돼요.</p>
+  </div>
+  <div class="flow">
+    <div class="side"><b>폰 앱</b><ul><li>현장에서 서명 받기</li><li>사진 찍고 사진대지</li><li>참석명단 · 세대 점검</li></ul></div>
+    <div class="mid"><svg width="72" height="40" viewBox="0 0 72 40" fill="none" stroke="#e30613" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h56l-9-8M66 27H10l9 8"/></svg>파일 하나</div>
+    <div class="side"><b>PC 프로그램</b><ul><li>크게 보고 고치기</li><li>인쇄 · PDF · 엑셀</li><li>점검 양식 만들어 앱으로</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ── 자동화 엑셀 -->
+<section class="blk" id="excel"><div class="wrap">
   <div id="excel-list">
-    <h2>자동화 엑셀 자료실 <small id="cnt"></small></h2>
-    <p class="custom"><b>현장에 맞게 커스텀 제작 가능</b> — 항목·양식·결재란·보고서 모양을 쓰시는 현장에 맞게 고쳐 드려요. 원하시는 내용을 메일로 보내 주세요.</p>
+    <div class="head">
+      <p class="k">자동화 엑셀 자료실</p>
+      <h2>매달 하던 일을 엑셀이 대신 <small id="cnt" style="font-size:16px;color:var(--faint);font-weight:600"></small></h2>
+    </div>
+    <p class="custom"><b>현장에 맞게 커스텀 제작 가능</b> — 항목 · 양식 · 결재란 · 보고서 모양을 쓰시는 현장에 맞게 고쳐 드려요.</p>
     <div class="pgrid" id="rows"></div>
   </div>
-  <div id="excel-post" class="post" style="display:none"></div>
-</div></main>
+  <div id="excel-post" class="post"></div>
+</div></section>
 
-<div class="wrap"><div class="ask" id="ask">
-  <h2>구입 · 커스텀 문의</h2>
-  <p>자료 구입, 가격, 현장에 맞춘 수정(커스텀) 제작은 메일로 문의해 주세요.</p>
-  <div class="addr">asdv7609@gmail.com</div>
-  <div class="btns">
-    <a class="btn" href="mailto:asdv7609@gmail.com?subject=%5B%ED%9E%98%EB%82%B4%EB%9D%BC%20%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9E%90%5D%20%EA%B5%AC%EC%9E%85%20%EB%AC%B8%EC%9D%98">메일 쓰기</a>
-    <button class="btn line" type="button" id="copy">주소 복사</button>
+<!-- ── 후원 -->
+<section class="blk" id="give" style="border-top:0;padding-top:0"><div class="wrap">
+  <div class="give-box">
+    <div>
+      <p class="k" style="color:#ff6b73">응원하기</p>
+      <h2>앱은 계속 무료로 만들게요</h2>
+      <p>보내 주시는 응원은 서버·개발 비용과 더 좋은 기능을 만드는 데 쓰여요.</p>
+      <ul class="list">
+        <li>· 포스타입 글 맨 아래 「♥ 포스트 후원하기」 버튼으로 후원해요.</li>
+        <li>· 이름을 밝히기 싫으면 닉네임으로. 실명은 가운데 글자를 가려요 (홍길동 → 홍*동).</li>
+        <li>· 후원 금액은 공개하지 않아요.</li>
+      </ul>
+    </div>
+    <div class="acts">
+      <a class="btn red" href="https://posty.pe/qrznh4" target="_blank" rel="noopener">포스타입에서 후원하기</a>
+      <a class="btn ghost" href="thanks.html">명예의 전당 보기</a>
+      <span class="hint">도움 주신 분들의 이름(닉네임)을 모아 두었어요</span>
+    </div>
   </div>
-</div></div>
+</div></section>
+
+<!-- ── 자주 묻는 질문 -->
+<section class="blk" id="faq"><div class="wrap">
+  <div class="head"><p class="k">자주 묻는 질문</p><h2>궁금한 점</h2></div>
+  <div class="faq">
+    <details><summary>앱은 무료인가요?</summary><p>네, 무료로 쓸 수 있어요. 앱 안에 광고(Google AdMob)가 나와요.</p></details>
+    <details><summary>회원가입이 필요한가요? 자료는 어디에 저장되나요?</summary><p>회원가입 없이 바로 써요. 서명·사진·보고서는 서버로 보내지 않고 내 폰과 내 PC에만 저장돼요.</p></details>
+    <details><summary>PC 프로그램은 어떻게 쓰나요?</summary><p>체험판 설치파일로 깔면 바로 체험판으로 켜지고, 정식판은 PC 한 대마다 라이선스 파일을 넣어 써요. 체험 기간이 끝나도 넣은 자료는 지워지지 않아요. 문의는 메일로 보내 주세요.</p></details>
+    <details><summary>전자서명이 법적 효력이 있나요?</summary><p>앱과 PC 프로그램으로 받은 서명의 법적 효력은 검증되지 않았어요. 중요한 서류는 소속 기관의 기준을 꼭 확인해 주세요.</p></details>
+    <details><summary>아이폰도 되나요?</summary><p>지금은 안드로이드(Google Play)만 지원해요.</p></details>
+  </div>
+</div></section>
+
+<!-- ── 문의 -->
+<section class="blk soft" id="download"><div class="wrap ask">
+  <div>
+    <p class="k">출시 알림 · 구입 · 커스텀 문의</p>
+    <div class="addr">asdv7609@gmail.com</div>
+    <p>앱은 지금 Google Play 비공개 테스트 중이에요. 정식 출시되면 이 자리에 다운로드 버튼이 생겨요.</p>
+  </div>
+  <div class="btns">
+    <a class="btn dark" href="mailto:asdv7609@gmail.com?subject=%5B%ED%9E%98%EB%82%B4%EB%9D%BC%20%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EC%9E%90%5D%20%EB%AC%B8%EC%9D%98">메일 쓰기</a>
+    <button class="btn line" type="button" data-copy>주소 복사</button>
+  </div>
+</div></section>
+</main>
 
 <footer><div class="wrap">
-  <b style="color:#000">힘내라 안전관리자</b>
-  <a href="mailto:asdv7609@gmail.com">문의 asdv7609@gmail.com</a>
+  <b style="color:var(--ink)">힘내라 안전관리자</b>
   <a href="privacy.html">개인정보처리방침</a>
+  <a href="thanks.html">명예의 전당</a>
+  <a href="mailto:asdv7609@gmail.com">asdv7609@gmail.com</a>
   <span class="sp">© 2026 힘내라안전관리자</span>
 </div></footer>
 <div class="toast" id="toast">메일 주소를 복사했어요</div>
+
 <script src="excel/posts.js"></script>
 <script>
 (function(){
-  var posts = window.EXCEL_POSTS || [];
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var MAIL='asdv7609@gmail.com';
-  function mailto(t){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('[구입 문의] '+t);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
-  // 게시판 목록 (사진 카드)
+  // PC 화면 탭
+  var tabs=document.querySelectorAll('.pctabs button');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.toggle('on',x===b);});
+    document.getElementById('pcimg').src='img/'+b.dataset.img;
+    document.getElementById('pcnote').textContent=b.dataset.note;
+  });});
+
+  // 자동화 엑셀 목록
+  var posts=window.EXCEL_POSTS||[];
   var rows=document.getElementById('rows');
-  document.getElementById('cnt').textContent='총 '+posts.length+'개';
-  if(!posts.length){rows.innerHTML='<div class="empty">첫 자료를 준비하고 있어요.</div>';}
-  else rows.innerHTML=posts.map(function(p){
+  document.getElementById('cnt').textContent=posts.length?'· '+posts.length+'개':'';
+  rows.innerHTML=posts.length?posts.map(function(p){
     return '<a class="pcard" href="#excel/'+encodeURIComponent(p.id)+'">'+
       '<div class="th"><img src="excel/img/'+esc(p.img)+'" alt="'+esc(p.title)+' 화면" loading="lazy"></div>'+
-      '<div class="tx"><div><span class="cat">'+esc(p.category)+'</span></div><b>'+esc(p.title)+'</b><p>'+esc(p.summary)+'</p>'+
+      '<div class="tx"><span class="cat">'+esc(p.category)+'</span><b>'+esc(p.title)+'</b><p>'+esc(p.summary)+'</p>'+
       '<div class="ft">'+esc(p.type)+' · 구입 문의</div></div></a>';
-  }).join('');
+  }).join(''):'<p class="custom">첫 자료를 준비하고 있어요.</p>';
 
-  // 글 보기
   function showPost(id){
     var p=posts.filter(function(x){return x.id===id;})[0];
     var box=document.getElementById('excel-post');
     if(!p){location.hash='#excel';return;}
     var li=function(a){return (a||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('');};
-    box.innerHTML='<a class="back" href="#excel">← 목록으로</a>'+
-      '<div><span class="cat">'+esc(p.category)+'</span></div>'+
-      '<h3>'+esc(p.title)+'</h3><div class="info">'+esc(p.type)+'</div>'+
+    box.innerHTML='<a class="back" href="#excel">← 자동화 엑셀 목록</a>'+
+      '<div><span class="cat">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><div class="info">'+esc(p.type)+'</div>'+
       (p.imgs||[p.img]).map(function(f){return '<div class="shot"><img src="excel/img/'+esc(f)+'" alt="'+esc(p.title)+' 화면" loading="lazy"></div>';}).join('')+
       '<div class="cap">'+(p.mock?'※ 화면 구성 예시입니다. 표시된 이름·숫자는 모두 가상의 예시 자료입니다.':'※ 실제 판매 파일 화면입니다. 이름·현장명·숫자는 예시 자료로 바꿔 넣었습니다.')+'</div>'+
-      '<p class="lead">'+esc(p.intro)+'</p>'+
-      '<h4>대표 기능</h4><ul class="feat">'+li(p.features)+'</ul>'+
+      '<p class="lead2">'+esc(p.intro)+'</p><h4>대표 기능</h4><ul class="feat">'+li(p.features)+'</ul>'+
       '<h4>이런 분께 추천해요</h4><div class="who">'+(p.forWho||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'+
-      '<div class="custom"><div><b>문의에 따라 커스텀 가능</b><br>항목 이름, 칸 구성, 결재란, 보고서 양식, 회사 로고 등 쓰시는 현장에 맞게 고쳐 드립니다. 필요한 내용을 메일로 알려 주세요.</div></div>'+
-      '<div class="buy"><b>구입 문의</b><p>가격·구입 방법·커스텀 견적은 아래 메일로 문의해 주세요. 메일 제목에 자료 이름을 적어 주시면 빨리 답장드려요.</p>'+
-      '<div class="addr">'+MAIL+'</div><div class="btns"><a class="btn" href="'+mailto(p.title)+'">메일로 구입 문의</a><button class="btn line" type="button" data-copy>주소 복사</button></div></div>';
+      '<div class="buy"><b>구입 · 커스텀 문의</b><p>항목 이름 · 칸 구성 · 결재란 · 보고서 양식을 현장에 맞게 고쳐 드려요. 메일 제목에 자료 이름을 적어 주세요.</p>'+
+      '<div class="btns"><a class="btn dark" href="mailto:'+MAIL+'?subject='+encodeURIComponent('[구입 문의] '+p.title)+'">메일로 구입 문의</a><button class="btn line" type="button" data-copy>주소 복사</button></div></div>';
     document.getElementById('excel-list').style.display='none';
     box.style.display='block';
+    document.getElementById('excel').scrollIntoView();
   }
-
-  // 탭 전환 (#app, #excel, #excel/글아이디)
   function route(){
-    var h=(location.hash||'#app').slice(1);
-    var tab=h.indexOf('excel')===0?'excel':'app';
-    document.querySelectorAll('.tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===tab);});
-    document.getElementById('p-app').classList.toggle('on',tab==='app');
-    document.getElementById('p-excel').classList.toggle('on',tab==='excel');
-    document.getElementById('ask').style.display=h.indexOf('excel/')===0?'none':'';
+    var h=location.hash.slice(1);
     if(h.indexOf('excel/')===0){showPost(decodeURIComponent(h.slice(6)));}
     else{document.getElementById('excel-list').style.display='';document.getElementById('excel-post').style.display='none';}
-    window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route);route();
 
   // 메일 주소 복사
-  function copyMail(){
-    var addr=MAIL,t=document.getElementById('toast');
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('[data-copy]'))return;
+    var t=document.getElementById('toast');
     function done(){t.classList.add('on');setTimeout(function(){t.classList.remove('on');},1600);}
-    function fallback(){var i=document.createElement('textarea');i.value=addr;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}
-    try{navigator.clipboard.writeText(addr).then(done,fallback);}catch(e){fallback();}
-  }
-  document.addEventListener('click',function(e){if(e.target.id==='copy'||e.target.hasAttribute('data-copy'))copyMail();});
+    function fb(){var i=document.createElement('textarea');i.value=MAIL;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(x){}document.body.removeChild(i);done();}
+    try{navigator.clipboard.writeText(MAIL).then(done,fb);}catch(x){fb();}
+  });
 })();
 </script>
 </body>
