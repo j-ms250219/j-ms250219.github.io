@@ -155,7 +155,7 @@ window.EXCEL_POSTS = [
     title: "힘내라 안전관리자 PC버전 (선해임·인원 관리)",
     category: "인원 관리",
     type: "PC 프로그램 (크롬·엣지)",
-    img: "staff-1-dash.jpg", imgs: ["staff-1-dash.jpg", "staff-2-appoint.jpg", "staff-3-edu.jpg", "staff-4-cal.jpg", "staff-5-duty.jpg", "staff-6-works.jpg", "staff-7-app.jpg"],
+    img: "staff-manager.jpg", imgs: ["staff-manager.jpg"],
     summary: "선임 현황·공석, 교육·자격증 기한, 연차, 당직 근무표, 업무 달력, 업체 연락망을 파일 하나로 관리하는 PC 프로그램",
     intro: "설치가 필요 없는 PC 프로그램입니다. 파일을 크롬이나 엣지로 열기만 하면 바로 쓸 수 있고, 자료는 내 PC에만 저장됩니다. 선임 기한, 교육 기한, 당직 순번을 더 이상 따로 챙기지 않아도 됩니다.",
     features: [
