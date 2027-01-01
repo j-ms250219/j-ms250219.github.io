@@ -166,33 +166,6 @@ h2{margin:0;font-size:clamp(28px,3.6vw,42px);line-height:1.18;letter-spacing:-.0
 .flow .mid svg{display:block;margin:0 auto 6px}
 @media(max-width:760px){.flow{grid-template-columns:1fr}.flow .mid svg{transform:rotate(90deg)}}
 
-/* 엑셀 */
-.custom{margin:0 0 22px;font-size:15px;color:var(--sub)}
-.custom b{color:var(--ink)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;display:flex;flex-direction:column;overflow:hidden}
-.pcard .th{aspect-ratio:16/10;background:var(--soft);overflow:hidden}
-.pcard .th img{width:100%;height:100%;object-fit:cover;object-position:left top}
-.pcard .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.pcard b{font-size:16.5px;letter-spacing:-.3px;line-height:1.35}
-.pcard p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.55}
-.pcard .ft{margin-top:auto;padding-top:8px;font-size:12.5px;color:var(--faint)}
-.cat{font-size:12px;font-weight:800;color:var(--red)}
-.post{max-width:820px}
-.post .back{display:inline-block;margin-bottom:16px;font-weight:700;text-decoration:none;font-size:14.5px;color:var(--sub)}
-.post h3{margin:6px 0 4px;font-size:32px;letter-spacing:-.04em;line-height:1.25;font-weight:900}
-.post .info{color:var(--sub);font-size:14px;margin-bottom:18px}
-.post .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
-.post .cap{font-size:12.5px;color:var(--faint);margin-bottom:18px}
-.post .lead2{font-size:17px;margin:0 0 6px}
-.post h4{margin:26px 0 8px;font-size:17px;font-weight:800}
-.feat{list-style:none;margin:0;padding:0}
-.feat li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.who{display:flex;flex-wrap:wrap;gap:8px}
-.who span{background:var(--soft);border-radius:20px;padding:5px 12px;font-size:13.5px}
-.buy{margin-top:26px;background:var(--soft);border-radius:var(--r);padding:22px}
-.buy b{font-size:18px}.buy p{margin:6px 0 12px;color:var(--sub);font-size:14.5px}
-
 /* 자주 묻는 질문 */
 .faq{max-width:820px}
 .faq details{border-bottom:1px solid var(--line);padding:4px 0}
@@ -214,7 +187,6 @@ footer a{text-decoration:none}
 footer .sp{margin-left:auto}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
-#excel-post{display:none}
 </style>
 </head>
 <body>
@@ -226,7 +198,6 @@ footer .sp{margin-left:auto}
     <a href="#app" class="hide">앱</a>
     <a href="#pc">PC 프로그램<span class="mini d">개발 중</span></a>
     <a href="#manual" class="hide">사용설명서</a>
-    <a href="#excel">자동화 엑셀</a>
   </nav>
 </div></header>
 
@@ -413,19 +384,6 @@ footer .sp{margin-left:auto}
   </div>
 </div></section>
 
-<!-- ── 자동화 엑셀 -->
-<section class="blk" id="excel"><div class="wrap">
-  <div id="excel-list">
-    <div class="head">
-      <p class="k">자동화 엑셀 자료실</p>
-      <h2>매달 하던 일을 엑셀이 대신 <small id="cnt" style="font-size:16px;color:var(--faint);font-weight:600"></small></h2>
-    </div>
-    <p class="custom"><b>현장에 맞게 커스텀 제작 가능</b> — 항목 · 양식 · 결재란 · 보고서 모양을 쓰시는 현장에 맞게 고쳐 드려요.</p>
-    <div class="pgrid" id="rows"></div>
-  </div>
-  <div id="excel-post" class="post"></div>
-</div></section>
-
 <!-- ── 자주 묻는 질문 -->
 <section class="blk" id="faq"><div class="wrap">
   <div class="head"><p class="k">자주 묻는 질문</p><h2>궁금한 점</h2></div>
@@ -446,7 +404,7 @@ footer .sp{margin-left:auto}
 <!-- ── 문의 -->
 <section class="blk soft" id="download"><div class="wrap ask">
   <div>
-    <p class="k">구입 · 커스텀 · 문의</p>
+    <p class="k">문의</p>
     <div class="addr">asdv7609@gmail.com</div>
     <p>앱은 Google Play에서 무료로 받을 수 있어요. 궁금한 점 · 고쳐 줬으면 하는 점은 메일로 보내 주세요.</p>
   </div>
@@ -466,11 +424,9 @@ footer .sp{margin-left:auto}
 </div></footer>
 <div class="toast" id="toast">메일 주소를 복사했어요</div>
 
-<script src="excel/posts.js"></script>
 <script>
 (function(){
   var MAIL='asdv7609@gmail.com';
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
   // PC 화면 탭
   var tabs=document.querySelectorAll('.pctabs button');
@@ -479,41 +435,6 @@ footer .sp{margin-left:auto}
     document.getElementById('pcimg').src='img/'+b.dataset.img;
     document.getElementById('pcnote').textContent=b.dataset.note;
   });});
-
-  // 자동화 엑셀 목록
-  var posts=(window.EXCEL_POSTS||[]).filter(function(p){return window.PC_OPEN===true||p.id!=='staff-manager';});
-  var rows=document.getElementById('rows');
-  document.getElementById('cnt').textContent=posts.length?'· '+posts.length+'개':'';
-  rows.innerHTML=posts.length?posts.map(function(p){
-    return '<a class="pcard" href="#excel/'+encodeURIComponent(p.id)+'">'+
-      '<div class="th"><img src="excel/img/'+esc(p.img)+'" alt="'+esc(p.title)+' 화면" loading="lazy"></div>'+
-      '<div class="tx"><span class="cat">'+esc(p.category)+'</span><b>'+esc(p.title)+'</b><p>'+esc(p.summary)+'</p>'+
-      '<div class="ft">'+esc(p.type)+' · 구입 문의</div></div></a>';
-  }).join(''):'<p class="custom">첫 자료를 준비하고 있어요.</p>';
-
-  function showPost(id){
-    var p=posts.filter(function(x){return x.id===id;})[0];
-    var box=document.getElementById('excel-post');
-    if(!p){location.hash='#excel';return;}
-    var li=function(a){return (a||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('');};
-    box.innerHTML='<a class="back" href="#excel">← 자동화 엑셀 목록</a>'+
-      '<div><span class="cat">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><div class="info">'+esc(p.type)+'</div>'+
-      (p.imgs||[p.img]).map(function(f){return '<div class="shot"><img src="excel/img/'+esc(f)+'" alt="'+esc(p.title)+' 화면" loading="lazy"></div>';}).join('')+
-      '<div class="cap">'+(p.mock?'※ 화면 구성 예시입니다. 표시된 이름·숫자는 모두 가상의 예시 자료입니다.':'※ 실제 판매 파일 화면입니다. 이름·현장명·숫자는 예시 자료로 바꿔 넣었습니다.')+'</div>'+
-      '<p class="lead2">'+esc(p.intro)+'</p><h4>대표 기능</h4><ul class="feat">'+li(p.features)+'</ul>'+
-      '<h4>이런 분께 추천해요</h4><div class="who">'+(p.forWho||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'+
-      '<div class="buy"><b>구입 · 커스텀 문의</b><p>항목 이름 · 칸 구성 · 결재란 · 보고서 양식을 현장에 맞게 고쳐 드려요. 메일 제목에 자료 이름을 적어 주세요.</p>'+
-      '<div class="btns"><a class="btn dark" href="mailto:'+MAIL+'?subject='+encodeURIComponent('[구입 문의] '+p.title)+'">메일로 구입 문의</a><button class="btn line" type="button" data-copy>주소 복사</button></div></div>';
-    document.getElementById('excel-list').style.display='none';
-    box.style.display='block';
-    document.getElementById('excel').scrollIntoView();
-  }
-  function route(){
-    var h=location.hash.slice(1);
-    if(h.indexOf('excel/')===0){showPost(decodeURIComponent(h.slice(6)));}
-    else{document.getElementById('excel-list').style.display='';document.getElementById('excel-post').style.display='none';}
-  }
-  window.addEventListener('hashchange',route);route();
 
   // 메일 주소 복사
   document.addEventListener('click',function(e){
